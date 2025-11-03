@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const notes = [
+const notes: Note[] = [
   {
     id: 1,
     image: require("@/assets/images/img-01.png"),
@@ -38,7 +38,35 @@ const notes = [
     title: "Belajar baclkend",
     description: "Belajar membuat website api",
     date: "30 Oktober 2025",
+  }, 
+   {
+    id: 5,
+    image: require("@/assets/images/img-02.png"),
+    title: "Belajar baclkend",
+    description: "Belajar membuat website api",
+    date: "30 Oktober 2025",
   },
+  {
+    id: 6,
+    image: require("@/assets/images/img-03.png"),
+    title: "Belajar baclkend",
+    description: "Belajar membuat website api",
+    date: "30 Oktober 2025",
+  },
+  {
+    id: 7,
+    image: require("@/assets/images/img-04.png"),
+    title: "Belajar baclkend",
+    description: "Belajar membuat website api",
+    date: "30 Oktober 2025",
+  }, 
+  {
+    id: 8,
+    image: require("@/assets/images/img-04.png"),
+    title: "Belajar baclkend",
+    description: "Belajar membuat website api",
+    date: "30 Oktober 2025",
+  }, 
 ];
 
 type Note = {
@@ -80,7 +108,8 @@ export default function Homescreen() {
           data={notes}
           renderItem={({ item }) => <NoteItem item={item} />}
           keyExtractor={(item) => item.id.toString()}
-          contentContainerStyle={{ gap: 10 }}
+          contentContainerStyle={{ gap: 10, flexGrow: 1 }}
+          ListEmptyComponent={<EmptyData />}
         />
       </View>
 
@@ -90,6 +119,22 @@ export default function Homescreen() {
     </SafeAreaView>
   );
 }
+
+
+const EmptyData = () => {
+    return ( 
+        <View style={styles.emptyContainer}>  
+            <Image
+            style={{ width: 200, height: 200 }}
+            source={require('@/assets/images/empty.png')}
+            />
+            <Text style={styles.emptyTitle}>Add Your First Note</Text>
+            <Text  style={styles.emptyDecs}> 
+                Save your thoughts, taks or inspirations 
+            </Text>
+        </View>
+    );
+};
 
 const styles = StyleSheet.create({
   container: {
@@ -132,12 +177,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 4,
     padding: 6,
-    borderRadius: 10,
+    borderRadius: 15,
     alignItems: "center",
+    borderWidth: 1,
   },
 
   cardContainer: {
-    backgroundColor: "pink",
+    backgroundColor: "white", 
     padding: 8,
     gap: 4,
   },
@@ -150,5 +196,20 @@ const styles = StyleSheet.create({
   },
   cardDate: {
     fontSize: 14,
+  },
+  emptyContainer: {
+    flex:1,
+    justifyContent:"center",  
+    alignItems:"center",
+    gap:8,
+  },
+  emptyTitle: {
+    fontSize:18,
+    fontWeight:"bold",  
+    marginTop: 8,
+  },
+  emptyDecs: {
+    fontSize:16,
+    color:"gray",
   },
 });
