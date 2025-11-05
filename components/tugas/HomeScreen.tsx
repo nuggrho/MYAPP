@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     padding: 6,
     borderRadius: 15,
     alignItems: "center",
-    borderWidth: 1,
+    borderWidth: 1, 
   },
 
   cardContainer: {
