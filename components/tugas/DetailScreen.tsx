@@ -34,9 +34,7 @@ export default function DetailScreen() {
           </Text>
         </View>
        
-       
-      </ScrollView> 
-      <View style={{flexDirection: 'row', justifyContent: 'space-between', }}>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between', }}>
           <TouchableOpacity style={{backgroundColor: '#FF5B13', padding: 15, margin: 16, borderRadius: 8, alignItems: 'center', flex: 2}}>
             <Text style={{color: "white"}}>Update</Text>
           </TouchableOpacity>
@@ -44,6 +42,8 @@ export default function DetailScreen() {
             <Text style={{color: "white"}}>Delete</Text>
           </TouchableOpacity>
         </View>
+      </ScrollView> 
+      
     </SafeAreaView>
   );
 }
