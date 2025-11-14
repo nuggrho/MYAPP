@@ -20,8 +20,9 @@ export default function DetailScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.appbar}>
-        <TouchableOpacity onPress={() => router.back()}></TouchableOpacity>
+        <TouchableOpacity onPress={() => router.back()}>
         <Ionicons name="arrow-back" size={24} color="#FF5B13" />
+        </TouchableOpacity>
         <Text style={styles.appBarTitle}>Note Detail </Text>
       </View>
       <ScrollView>
