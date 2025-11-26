@@ -14,9 +14,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function DetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
-
   const note = notes.find((note) => note.id === Number(id));
-  console.log(note);
+
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.appbar}>
@@ -43,8 +43,10 @@ export default function DetailScreen() {
               alignItems: "center",
               flex: 2,
             }}
+            onPress={() => router.push(`/update/${note?.id}`)}
           >
-            <Text style={{ color: "white" }}>Update</Text>
+
+            <Text style={{ color: "white" }} >Update</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={{
